@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#122 Coffee Machine OOP — Beginner</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header><svg viewBox="0 0 48 48"><path d="M8 16h26v12a10 10 0 0 1-10 10h-6A10 10 0 0 1 8 28z" fill="#fff"/><path d="M34 19h4a6 6 0 0 1 0 12h-5" fill="none" stroke="#fff" stroke-width="3"/><path d="M16 10c0-3 4-3 4-6M25 10c0-3 4-3 4-6" stroke="#ffcc80" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+<div><h1>#122 Coffee Machine OOP</h1><span>Beginner · TOUSI 152 Projects</span></div></header>
+<main>
+<section class="card"><h2 style="margin-top:0">1. Choose a drink <small style="color:#888">(MenuItem objects)</small></h2>
+<div class="drinks" id="drinks"></div>
+<h3>2. Insert coins <small style="color:#888">(MoneyMachine)</small></h3>
+<div class="coins">
+<button data-coin="1">₹1</button><button data-coin="2">₹2</button><button data-coin="5">₹5</button>
+<button data-coin="10">₹10</button><button data-coin="20">₹20</button><button data-coin="50">₹50</button>
+</div>
+<p>Inserted: <b id="inserted">₹0</b> · <button class="ghost" id="refund">Refund coins</button></p>
+<button class="primary" id="brew">Pay &amp; Brew</button>
+<div><button class="ghost" id="reportBtn">Report</button><button class="ghost" id="refillBtn">Refill resources</button><button class="ghost" id="offBtn">Turn off / on</button></div>
+<h3>Machine log</h3><div id="log"></div></section>
+<section class="card"><h2 style="margin-top:0">Resources <small style="color:#888">(CoffeeMaker)</small></h2><div id="resources"></div>
+<p>Money collected: <b id="profit">₹0</b> · Drinks served: <b id="served">0</b></p>
+<h3>How the OOP design fits together</h3>
+<div class="arch">
+<div><b>Menu</b>holds MenuItem objects, finds a drink by name</div>
+<div><b>CoffeeMaker</b>owns water / milk / coffee, checks &amp; deducts</div>
+<div><b>MoneyMachine</b>takes coins, checks payment, returns change</div>
+</div>
+<p style="font-size:14px;line-height:1.6">Each class has one job and hides its own data. The main flow only asks objects to do things —
+<code>menu.findDrink()</code>, <code>maker.isResourceSufficient()</code>, <code>money.makePayment()</code>,
+<code>maker.makeCoffee()</code> — instead of touching raw numbers. That is encapsulation in practice.</p>
+</section>
+<section class="card wide"><h2 style="margin-top:0">The actual classes running this page</h2>
+<pre class="code" id="codePanel"></pre></section>
+</main><footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body></html>
